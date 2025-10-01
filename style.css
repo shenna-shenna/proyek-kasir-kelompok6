@@ -1,0 +1,62 @@
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    /* BARU: Latar belakang pola tapak kaki hewan */
+    background-color: #FFF7ED; /* bg-orange-50 */
+    background-image:
+        radial-gradient(circle at 12px 12px, #FECACA 1.5px, transparent 0); /* Warna merah muda lembut */
+    background-size: 24px 24px;
+    opacity: 1;
+}
+
+/* Kelas utility kustom untuk Tailwind */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .form-input {
+        @apply shadow-sm bg-slate-50 border border-slate-300 text-slate-900 rounded-lg w-full p-2.5 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all; /* MODIFIKASI: Ganti ring-indigo-500 */
+    }
+    .btn-primary {
+        /* MODIFIKASI: Ganti warna indigo ke oranye */
+        @apply bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded-lg transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5;
+    }
+    .btn-secondary {
+        /* MODIFIKASI: Ganti warna slate ke cokelat */
+        @apply bg-amber-800 hover:bg-amber-900 text-white font-bold py-2 px-4 rounded-lg transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5;
+    }
+}
+
+/* Efek visual saat input scanner aktif */
+.scanner-active {
+    box-shadow: 0 0 25px 5px rgba(249, 115, 22, 0.4); /* MODIFIKASI: Warna Oranye */
+    transform: scale(1.02);
+}
+
+/* Animasi untuk perpindahan halaman */
+.page {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animasi untuk modal */
+#modal > div {
+    animation: scaleUp 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+@keyframes scaleUp {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Animasi untuk Toast Notification (Tidak Berubah) */
+.toast {
+    animation: toast-in 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both,
+               toast-out 0.5s cubic-bezier(0.55, 0.09, 0.68, 0.53) 2.5s both;
+}
+@keyframes toast-in { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes toast-out { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
